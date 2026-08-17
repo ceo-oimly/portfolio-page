@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TIME & TONE | Men's Luxury Watches & Accessories</title>
+  <meta name="description" content="Curated luxury men's watches, wallets, polarized sunglasses, and Italian leather belts. Engineered with precision for the modern gentleman." />
+
+  <!-- Google Fonts: Playfair Display + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Application Stylesheet -->
+  <link rel="stylesheet" href="time_tone_style.css" />
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Requirement 10: Always Visible Floating WhatsApp Button -->
+  <a href="https://wa.me/15550192834?text=Hello%20TIME%20%26%20TONE%20Concierge" target="_blank" class="floating-whatsapp-btn" title="Direct WhatsApp Assistance">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-content">
+      <span><i class="fas fa-crown gold-text me-1"></i> FREE Global Shipping over $200</span>
+      <div>
+        <span class="me-2"><i class="fas fa-headset gold-text me-1"></i> 24/7 Concierge</span>
+        <span style="color: var(--gold-primary); font-weight: 600;">USD ($)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Navigation (Requirement 2: Hamburger menu, centered logo, sticky on scroll) -->
+  <header class="header-main">
+    <div class="container nav-wrapper">
+      <!-- Mobile Hamburger Menu Button -->
+      <button class="mobile-hamburger-btn" id="mobile-menu-toggle" aria-label="Toggle Navigation">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <!-- Brand Logo (Centered on mobile) -->
+      <a href="#home" class="logo">
+        <div class="logo-symbol"><i class="fas fa-hourglass-half"></i></div>
+        TIME & TONE
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#shop" class="nav-link">Shop Collection</a></li>
+        <li><a href="#about" class="nav-link">Our Heritage</a></li>
+        <li><a href="#contact" class="nav-link">Concierge</a></li>
+      </ul>
+
+      <!-- Action Buttons -->
+      <div class="header-actions">
+        <a href="#shop" class="icon-btn" title="Search Collection">
+          <i class="fas fa-search"></i>
+        </a>
+        <button class="icon-btn open-cart-btn" title="Shopping Cart">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="badge-count cart-count-badge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Overlay Drawer (Requirement 2) -->
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+      <a href="#home" class="mobile-drawer-link active">
+        <span>Home</span> <i class="fas fa-chevron-right gold-text"></i>
+      </a>
+      <a href="#shop" class="mobile-drawer-link">
+        <span>Shop Collection</span> <i class="fas fa-chevron-right gold-text"></i>
+      </a>
+      <a href="#about" class="mobile-drawer-link">
+        <span>Our Heritage</span> <i class="fas fa-chevron-right gold-text"></i>
+      </a>
+      <a href="#contact" class="mobile-drawer-link">
+        <span>Concierge</span> <i class="fas fa-chevron-right gold-text"></i>
+      </a>
+      <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border-subtle);">
+        <a href="https://wa.me/15550192834?text=Hello%20TIME%20%26%20TONE%20Concierge" target="_blank" class="btn btn-whatsapp" style="width: 100%;">
+          <i class="fab fa-whatsapp me-2"></i> WhatsApp Concierge
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN PAGE CONTENT CONTAINER -->
+  <main id="app-main">
+
+    <!-- ====================================================================
+         PAGE 1: HOMEPAGE
+         ==================================================================== -->
+    <section id="page-home" class="page-view">
+      
+      <!-- Parallax Luxury Hero (Requirement 3: Stack text on mobile, optimized fast image bg) -->
+      <div class="hero">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=85" alt="Luxury Timepiece on Wrist" class="hero-bg" />
+        <div class="hero-overlay"></div>
+        
+        <div class="container">
+          <div class="hero-content">
+            <div class="section-tag">Swiss Movement • Tuscan Leather</div>
+            <h1 class="hero-headline font-heading">
+              Time Is An <br /><span class="gold-text">Accessory.</span>
+            </h1>
+            <p class="hero-subtext">
+              Curated watches, wallets, sunglasses & belts for the modern man. Engineered with surgical steel and anti-reflective sapphire glass.
+            </p>
+            <div class="hero-actions">
+              <a href="#shop" class="btn btn-primary" style="flex: 1; min-width: 180px;">
+                Shop Collection <i class="fas fa-arrow-right"></i>
+              </a>
+              <a href="#about" class="btn btn-outline" style="flex: 1; min-width: 180px;">
+                Our Heritage
+              </a>
+            </div>
+
+            <div class="hero-specs-strip">
+              <div class="hero-spec-item">
+                <span class="hero-spec-num">316L</span>
+                <span class="hero-spec-lbl">Surgical Steel</span>
+              </div>
+              <div class="hero-spec-item">
+                <span class="hero-spec-num">9 MOHS</span>
+                <span class="hero-spec-lbl">Sapphire Glass</span>
+              </div>
+              <div class="hero-spec-item">
+                <span class="hero-spec-num">100M</span>
+                <span class="hero-spec-lbl">Waterproof</span>
+              </div>
+              <div class="hero-spec-item">
+                <span class="hero-spec-num">5 YEAR</span>
+                <span class="hero-spec-lbl">Warranty</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Value Proposition Grid -->
+      <div class="value-bar">
+        <div class="container">
+          <div class="value-grid">
+            <div class="value-card">
+              <div class="value-icon"><i class="fas fa-shipping-fast"></i></div>
+              <div>
+                <div class="value-title">Free Global Express</div>
+                <div class="value-desc">Insured courier on orders $200+</div>
+              </div>
+            </div>
+            <div class="value-card">
+              <div class="value-icon"><i class="fas fa-certificate"></i></div>
+              <div>
+                <div class="value-title">5-Year Guarantee</div>
+                <div class="value-desc">Full international warranty</div>
+              </div>
+            </div>
+            <div class="value-card">
+              <div class="value-icon"><i class="fas fa-hand-holding-heart"></i></div>
+              <div>
+                <div class="value-title">Italian Full-Grain</div>
+                <div class="value-desc">Hand-stitched Tuscan calfskin</div>
+              </div>
+            </div>
+            <div class="value-card">
+              <div class="value-icon"><i class="fab fa-whatsapp"></i></div>
+              <div>
+                <div class="value-title">WhatsApp Concierge</div>
+                <div class="value-desc">Direct ordering & instant help</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Products Spotlight (Requirement 4: 2 columns on mobile, 1 col <380px) -->
+      <section class="products-section">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-tag justify-content-center">Curated Selection</div>
+            <h2 class="section-title">Flagship Timepieces & Accessories</h2>
+            <p class="section-subtitle">Designed to elevate presence. Discover our most coveted arrivals.</p>
+          </div>
+
+          <!-- Category Pills Filter -->
+          <div class="category-tabs" id="category-tabs"></div>
+
+          <!-- Product Grid (Responsive 2 cols / 1 col) -->
+          <div class="products-grid" id="products-grid"></div>
+
+          <div style="text-align: center; margin-top: 2.5rem;">
+            <a href="#shop" class="btn btn-outline" style="width: 100%; max-width: 320px;">
+              View Full Collection <i class="fas fa-chevron-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Heritage Teaser Banner -->
+      <section class="about-hero">
+        <div class="container">
+          <div class="split-layout">
+            <div class="split-image-wrap">
+              <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=85" alt="Watch Maker Crafting Timepiece" />
+            </div>
+            <div class="split-text-content">
+              <div class="section-tag">Built To Endure</div>
+              <h2 class="section-title">The Art of Masculine Elegance</h2>
+              <p>
+                At TIME & TONE, we believe a watch is an extension of character. Every case is precision machined from surgical 316L steel billets, housing high-beat automatic movements.
+              </p>
+              <p>
+                From Italian full-grain leather straps hand-stitched in Florence to anti-reflective sapphire glass, we deliver museum-grade luxury without retail markups.
+              </p>
+              <div style="margin-top: 1.25rem;">
+                <a href="#about" class="btn btn-primary" style="width: 100%;">Discover Our Story</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Customer Reviews -->
+      <section class="reviews-section">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-tag justify-content-center">Gentlemen's Verdict</div>
+            <h2 class="section-title">Trusted By Discerning Collectors</h2>
+            <p class="section-subtitle">Over 4,500 5-star reviews across London, NYC, Tokyo, and Dubai.</p>
+          </div>
+          <div class="reviews-grid" id="reviews-grid"></div>
+        </div>
+      </section>
+
+      <!-- Instagram Gallery Embed -->
+      <section class="instagram-section">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-tag justify-content-center">Follow The Tone</div>
+            <h2 class="section-title">#TIMEANDTONE On Instagram</h2>
+            <p class="section-subtitle">Tag @timeandtone for a chance to be featured in our style gallery.</p>
+          </div>
+          <div class="ig-grid" id="ig-grid"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 2: SHOP PAGE VIEW
+         ==================================================================== -->
+    <section id="page-shop" class="page-view" style="display: none; opacity: 0;">
+      <section class="products-section">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-tag justify-content-center">The Full Catalog</div>
+            <h2 class="section-title">Shop Men's Luxury Collection</h2>
+            <p class="section-subtitle">Filter by timepiece category or sort by pricing.</p>
+          </div>
+
+          <!-- Filter & Sorting Bar -->
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; padding: 0.85rem; background: var(--bg-secondary); border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <i class="fas fa-filter gold-text"></i>
+              <span style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase;">Filter:</span>
+            </div>
+            
+            <div style="display: flex; align-items: center; gap: 0.5rem; flex: 1; justify-content: flex-end;">
+              <select id="sort-select" class="form-control" style="width: auto; padding: 0.5rem 0.75rem; font-size: 0.8rem; min-height: 44px;">
+                <option value="featured">Featured First</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="rating">Customer Rating</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Product Grid rendered by JS -->
+          <div class="products-grid" id="shop-products-grid"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 3: PRODUCT DETAIL PAGE VIEW (Swipeable carousel & Sticky Add to Cart)
+         ==================================================================== -->
+    <section id="page-product-detail" class="page-view" style="display: none; opacity: 0;">
+      <!-- Content dynamically injected by renderProductDetailPage() in JS -->
+    </section>
+
+    <!-- ====================================================================
+         PAGE 4: ABOUT PAGE VIEW
+         ==================================================================== -->
+    <section id="page-about" class="page-view" style="display: none; opacity: 0;">
+      <section class="about-hero">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-tag justify-content-center">Our Heritage</div>
+            <h2 class="section-title">Craftsmanship Without Compromise</h2>
+            <p class="section-subtitle">Born to redefine modern masculine accessories.</p>
+          </div>
+
+          <div class="split-layout">
+            <div class="split-image-wrap">
+              <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=800&q=85" alt="Gold Luxury Watch Movement" />
+            </div>
+            <div class="split-text-content">
+              <h3 style="font-size: 1.5rem; margin-bottom: 0.75rem; color: var(--gold-primary);">Direct-To-Gentleman Engineering</h3>
+              <p>
+                Traditional luxury brands markup watch prices by up to 10x through expensive retail storefronts. TIME & TONE bypasses middle-men to deliver museum-grade watchmaking directly to your wrist.
+              </p>
+              <p>
+                Every watch case is carved from solid surgical 316L steel billets, paired with high-beat movements, double-domed AR sapphire glass, and Tuscan vegetable-tanned leather.
+              </p>
+            </div>
+          </div>
+
+          <div class="craftsmanship-grid">
+            <div class="craft-card">
+              <i class="fas fa-microscope craft-icon"></i>
+              <h3 class="craft-title">0.01mm Tolerance</h3>
+              <p class="craft-desc">Micron-level CNC case machining ensures total water integrity and smooth bezel rotation.</p>
+            </div>
+            <div class="craft-card">
+              <i class="fas fa-layer-group craft-icon"></i>
+              <h3 class="craft-title">Anti-Reflective Sapphire</h3>
+              <p class="craft-desc">Double-sided anti-reflective coating prevents glare in direct midday sun.</p>
+            </div>
+            <div class="craft-card">
+              <i class="fas fa-shield-alt craft-icon"></i>
+              <h3 class="craft-title">10 ATM Pressure</h3>
+              <p class="craft-desc">Double-gasket crown tested up to 100 meters underwater pressure.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 5: CONTACT & CONCIERGE VIEW
+         ==================================================================== -->
+    <section id="page-contact" class="page-view" style="display: none; opacity: 0;">
+      <section class="contact-section">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-tag justify-content-center">VIP Service</div>
+            <h2 class="section-title">Client Concierge & Showrooms</h2>
+            <p class="section-subtitle">Have a question regarding watch specs or custom order status? We are at your service.</p>
+          </div>
+
+          <div class="contact-grid">
+            <!-- Left: Direct WhatsApp & Info -->
+            <div>
+              <div class="contact-card">
+                <h3 style="font-size: 1.25rem; margin-bottom: 1.25rem;" class="gold-text">Instant Assistance</h3>
+                <div class="contact-info-list">
+                  <div class="contact-info-item">
+                    <div class="contact-info-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div>
+                      <strong>WhatsApp Concierge</strong>
+                      <p style="color: var(--text-secondary); font-size: 0.8rem;">Instant chat for orders & specs</p>
+                      <a href="https://wa.me/15550192834?text=Hello%20TIME%20%26%20TONE%20Concierge" target="_blank" class="btn btn-whatsapp mt-2" style="width: 100%;">
+                        <i class="fab fa-whatsapp me-1"></i> Open WhatsApp Chat
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="contact-info-item">
+                    <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+                    <div>
+                      <strong>Email Concierge</strong>
+                      <p style="color: var(--text-secondary); font-size: 0.8rem;">concierge@timeandtone.com</p>
+                    </div>
+                  </div>
+
+                  <div class="contact-info-item">
+                    <div class="contact-info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div>
+                      <strong>Flagship Showroom</strong>
+                      <p style="color: var(--text-secondary); font-size: 0.8rem;">5th Avenue & 57th St, New York, NY 10022</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Location Map Container -->
+              <div class="map-container">
+                <iframe title="Store Location Map" src="https://maps.google.com/maps?q=5th%20Avenue%20New%20York&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+              </div>
+            </div>
+
+            <!-- Right: Contact Form -->
+            <div class="contact-card">
+              <h3 style="font-size: 1.25rem; margin-bottom: 1.25rem;">Send A Direct Message</h3>
+              <form id="contact-form">
+                <div class="form-group">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" class="form-control" placeholder="e.g. Lord Alexander Vance" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email Address</label>
+                  <input type="email" class="form-control" placeholder="alexander@domain.com" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Subject</label>
+                  <select class="form-control" required>
+                    <option>Product & Engineering Inquiry</option>
+                    <option>Custom Watch Engraving</option>
+                    <option>Order & Dispatch Support</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Your Message</label>
+                  <textarea class="form-control" placeholder="How can our concierge assist you today?" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                  Send Message <i class="fas fa-paper-plane me-1"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================
+       SHOPPING CART SLIDE-OUT DRAWER
+       ==================================================================== -->
+  <div id="cart-drawer-backdrop" class="cart-drawer-backdrop">
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <h3 class="cart-title font-heading"><i class="fas fa-shopping-bag gold-text me-2"></i> Your Bag</h3>
+        <button id="close-cart-btn" class="close-btn"><i class="fas fa-times"></i></button>
+      </div>
+
+      <!-- Free Shipping Progress -->
+      <div class="free-shipping-progress">
+        <div class="shipping-text" id="shipping-progress-text">Add items to unlock <strong>FREE Global Shipping</strong></div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="shipping-progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Cart Items Container -->
+      <div class="cart-items-container" id="cart-items-container"></div>
+
+      <!-- Cart Footer -->
+      <div class="cart-footer">
+        <div class="promo-input-row">
+          <input type="text" id="promo-input" class="promo-input" placeholder="Promo code (TIMETONE10)" />
+          <button id="apply-promo-btn" class="btn btn-outline" style="padding: 0.5rem 0.85rem; font-size: 0.78rem;">Apply</button>
+        </div>
+
+        <div class="cart-summary-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+
+        <div class="cart-summary-row" id="cart-discount-row" style="display: none; color: var(--gold-primary);">
+          <span>Promo Discount</span>
+          <span id="cart-discount">-$0.00</span>
+        </div>
+
+        <div class="cart-total-row">
+          <span>Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+
+        <div class="checkout-btn-group">
+          <button id="whatsapp-checkout-btn" class="btn btn-whatsapp" style="width: 100%;">
+            <i class="fab fa-whatsapp me-2"></i> Checkout via WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       QUICK VIEW MODAL POPUP
+       ==================================================================== -->
+  <div id="quick-view-backdrop" class="modal-backdrop">
+    <div class="quick-view-card" id="quick-view-card"></div>
+  </div>
+
+  <!-- ====================================================================
+       MOBILE STICKY BOTTOM NAVIGATION BAR
+       ==================================================================== -->
+  <div class="mobile-sticky-bar">
+    <div class="mobile-nav-items">
+      <a href="#home" class="mobile-nav-item active">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+      </a>
+      <a href="#shop" class="mobile-nav-item">
+        <i class="fas fa-clock"></i>
+        <span>Shop</span>
+      </a>
+      <a href="javascript:void(0)" class="mobile-nav-item open-cart-btn">
+        <i class="fas fa-shopping-bag"></i>
+        <span>Cart (<span class="cart-count-badge">0</span>)</span>
+      </a>
+      <a href="#contact" class="mobile-nav-item">
+        <i class="fas fa-concierge-bell"></i>
+        <span>Concierge</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       FOOTER (Requirement 8: Stacked into 1 column on mobile)
+       ==================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="logo" style="justify-content: center;">
+            <div class="logo-symbol"><i class="fas fa-hourglass-half"></i></div>
+            TIME & TONE
+          </a>
+          <p>Curated luxury watches, wallets, polarized eyewear and full-grain belts for the modern gentleman.</p>
+          <div class="social-links">
+            <a href="javascript:void(0)" class="icon-btn"><i class="fab fa-instagram"></i></a>
+            <a href="javascript:void(0)" class="icon-btn"><i class="fab fa-facebook-f"></i></a>
+            <a href="javascript:void(0)" class="icon-btn"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Collections</h4>
+          <ul class="footer-links-list">
+            <li><a href="#shop">Automatic Timepieces</a></li>
+            <li><a href="#shop">Tuscan Leather Wallets</a></li>
+            <li><a href="#shop">Titanium Sunglasses</a></li>
+            <li><a href="#shop">Reversible Belts</a></li>
+            <li><a href="#shop">Obsidian Bracelets</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Client Services</h4>
+          <ul class="footer-links-list">
+            <li><a href="#about">Our Story & Craft</a></li>
+            <li><a href="#contact">WhatsApp Order Status</a></li>
+            <li><a href="#contact">Warranty Registration</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">VIP Insider</h4>
+          <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 0.85rem;">
+            Subscribe for private event invites & limited release drops.
+          </p>
+          <form id="newsletter-form" class="newsletter-form">
+            <input type="email" class="newsletter-input" placeholder="gentleman@domain.com" required />
+            <button type="submit" class="btn btn-primary" style="padding: 0.75rem 1rem;">
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 TIME & TONE. All Rights Reserved.</div>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+          <a href="javascript:void(0)">Privacy Policy</a>
+          <a href="javascript:void(0)">Terms of Service</a>
+          <a href="javascript:void(0)">Shipping & Returns</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="time_tone_data.js"></script>
+  <script src="time_tone_script.js"></script>
+</body>
+</html>

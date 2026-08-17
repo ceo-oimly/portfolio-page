@@ -1,0 +1,75 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: purple;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 20px;
+}
+
+.portfolio-card {
+    width: 320px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgb(0 0 0.1);
+    text-align: center;
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+
+.portfolio-img {
+    width: 10%;
+    height: 50px;
+    object-fit: cover;
+}
+
+.portfolio-content {
+    padding: 20px;
+}
+
+.profile-name {
+    font-size: 22px;
+    font-weight: bold;
+    color: black;
+    margin-bottom: 8px;
+}
+
+.profile-title {
+    font-size: 14px;
+    color: blueviolet;
+    margin-bottom: 12px;
+}
+
+.profile-text {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.profile-btn {
+    width: 100%;
+    padding: 14px;
+    background: #2ecc71;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.portfolio-btn {
+    width: 50%;
+    padding: 7px;
+    background: ;
+
+}

@@ -1,53 +1,831 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Obiora Ifeanyi | Software Developer</title>
-  <meta name="description"
-    content="Portfolio of Obiora Ifeanyi, a Software Developer designing and building modern web applications.">
-  <link rel="stylesheet" href="style.css">
+  <title>Food Fairy | Fresh Nigerian Soups & Dishes Delivered Hot</title>
+  
+  <!-- Meta Descriptions for SEO -->
+  <meta name="description" content="Food Fairy - Magic in Every Pot. Fresh Nigerian soups in liters and delicious dishes delivered hot to busy professionals and students in Bénin City & nationwide. Order on WhatsApp: 08165519041.">
+  <meta name="keywords" content="Food Fairy, Nigerian soups Benin City, Egusi soup in liters, Banga soup, Jollof rice delivery, order Nigerian food WhatsApp">
+
+  <!-- Google Fonts: Poppins (Headings) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:ital,wght@0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#E63946',      /* Warm Red */
+            secondary: '#FCA311',    /* Golden Yellow */
+            charcoal: '#1D3557',     /* Deep Charcoal */
+            charcoalDark: '#0f1c2e',
+            cream: '#FFFDF9',
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'glow-red': '0 10px 25px -5px rgba(230, 57, 70, 0.4)',
+            'glow-yellow': '0 10px 25px -5px rgba(252, 163, 17, 0.4)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar & Utility Styles */
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1D3557;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Smooth Scroll Fade-In Animation Classes */
+    .fade-in-section {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+
+    .fade-in-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Pulse animation for CTA badge */
+    @keyframes pulse-subtle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .animate-pulse-subtle {
+      animation: pulse-subtle 2.5s infinite;
+    }
+  </style>
 </head>
+<body class="bg-white text-charcoal flex flex-col min-h-screen">
 
-<body>
+  <!-- NAVIGATION BAR -->
+  <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all duration-300" id="mainNav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-white text-xl shadow-md group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-heading font-extrabold text-2xl text-primary tracking-tight leading-none">FOOD FAIRY</span>
+            <span class="text-xs font-medium text-secondary tracking-widest uppercase">Magic In Every Pot</span>
+          </div>
+        </a>
 
-  <!-- Background Ambient Glow Orbs -->
-  <div class="glow-orb orb-1"></div>
-  <div class="glow-orb orb-2"></div>
+        <!-- Desktop Navigation Links -->
+        <div class="hidden md:flex items-center space-x-8 font-medium text-charcoal">
+          <a href="#home" class="hover:text-primary transition-colors">Home</a>
+          <a href="#menu" class="hover:text-primary transition-colors">Our Menu</a>
+          <a href="#how-it-works" class="hover:text-primary transition-colors">How It Works</a>
+          <a href="#todays-special" class="hover:text-primary transition-colors">Today's Special</a>
+          <a href="#gallery" class="hover:text-primary transition-colors">Gallery</a>
+          <a href="#testimonials" class="hover:text-primary transition-colors">Reviews</a>
+        </div>
 
-  <!-- Portfolio Card -->
-  <main class="portfolio-card">
+        <!-- WhatsApp CTA Button -->
+        <div class="hidden md:flex items-center">
+          <a href="https://wa.me/2348165519041?text=Hi%20Food%20Fairy,%20I’d%20like%20to%20place%20an%20order" target="_blank" rel="noopener noreferrer" class="bg-primary hover:bg-red-600 text-white font-heading font-semibold px-6 py-3 rounded-full shadow-glow-red hover:shadow-lg transition-all flex items-center gap-2 transform hover:-translate-y-0.5">
+            <i class="fa-brands fa-whatsapp text-lg"></i> Order on WhatsApp
+          </a>
+        </div>
 
-    <!-- 1. Photo at top in a circle -->
-    <div class="profile-container">
-      <img src="./Screenshot (20).png" alt="Obiora Ifeanyi Photo" class="profile-photo"
-        onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'">
+        <!-- Mobile Hamburger Button -->
+        <div class="md:hidden flex items-center">
+          <button id="hamburgerBtn" aria-label="Open Navigation Menu" class="text-charcoal hover:text-primary focus:outline-none text-2xl p-2">
+            <i class="fa-solid fa-bars" id="hamburgerIcon"></i>
+          </button>
+        </div>
+
+      </div>
     </div>
 
-    <!-- 2. Name -->
-    <h1 class="name">Obiora Ifeanyi</h1>
+    <!-- Mobile Dropdown Menu -->
+    <div class="hidden md:hidden bg-white border-b border-gray-200 px-4 pt-3 pb-6 space-y-3 font-heading shadow-xl" id="mobileMenu">
+      <a href="#home" class="mobile-nav-link block py-2 px-3 rounded-lg text-charcoal hover:bg-red-50 hover:text-primary font-medium">Home</a>
+      <a href="#menu" class="mobile-nav-link block py-2 px-3 rounded-lg text-charcoal hover:bg-red-50 hover:text-primary font-medium">Our Menu</a>
+      <a href="#how-it-works" class="mobile-nav-link block py-2 px-3 rounded-lg text-charcoal hover:bg-red-50 hover:text-primary font-medium">How It Works</a>
+      <a href="#todays-special" class="mobile-nav-link block py-2 px-3 rounded-lg text-charcoal hover:bg-red-50 hover:text-primary font-medium">Today's Special</a>
+      <a href="#gallery" class="mobile-nav-link block py-2 px-3 rounded-lg text-charcoal hover:bg-red-50 hover:text-primary font-medium">Gallery</a>
+      <a href="#testimonials" class="mobile-nav-link block py-2 px-3 rounded-lg text-charcoal hover:bg-red-50 hover:text-primary font-medium">Reviews</a>
+      
+      <div class="pt-2">
+        <a href="https://wa.me/2348165519041?text=Hi%20Food%20Fairy,%20I’d%20like%20to%20place%20an%20order" target="_blank" rel="noopener noreferrer" class="w-full bg-primary hover:bg-red-600 text-white font-heading font-semibold py-3 rounded-full shadow-glow-red flex items-center justify-center gap-2">
+          <i class="fa-brands fa-whatsapp text-xl"></i> Order on WhatsApp (08165519041)
+        </a>
+      </div>
+    </div>
+  </nav>
 
-    <!-- 3. Title -->
-    <div class="title">Software Developer</div>
+  <!-- 1. HERO SECTION -->
+  <section id="home" class="relative min-h-[90vh] flex items-center justify-center bg-charcoal text-white overflow-hidden">
+    <!-- Hero Background Image with Overlay -->
+    <div class="absolute inset-0 z-0">
+      <img src="assets/food_hero.png" alt="Steaming hot Nigerian soups and food" class="w-full h-full object-cover object-center scale-105 filter brightness-90">
+      <div class="absolute inset-0 bg-gradient-to-r from-charcoalDark/95 via-charcoal/80 to-charcoalDark/90"></div>
+    </div>
 
-    <!-- 4. Bio (2-3 sentences) -->
-    <p class="bio">
-      Hi, I’m a passionate software developer based in Port Harcourt. I specialize in designing and building modern,
-      high-performance websites and web applications. I love crafting clean code and intuitive user experiences.
-    </p>
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center flex flex-col items-center">
+      
+      <!-- Top Badge -->
+      <div class="inline-flex items-center gap-2 bg-secondary/20 border border-secondary text-secondary px-4 py-1.5 rounded-full text-sm font-semibold tracking-wide uppercase mb-6 animate-pulse-subtle backdrop-blur-sm">
+        <i class="fa-solid fa-fire text-secondary"></i> Bénin City & Nationwide Delivery
+      </div>
 
-    <!-- 5. 1 Button: Email -->
-    <a href="mailto:obioraifeanyi@gmail.com" class="btn-email">
-      <svg viewBox="0 0 24 24">
-        <path
-          d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-      </svg>
-      Email Me
+      <!-- Main Headline -->
+      <h1 class="font-heading font-extrabold text-4xl sm:text-6xl lg:text-7xl text-white tracking-tight mb-6 leading-tight">
+        Food Fairy - <span class="text-transparent bg-clip-text bg-gradient-to-r from-secondary to-yellow-300">Magic in Every Pot</span>
+      </h1>
+
+      <!-- Subtext -->
+      <p class="text-lg sm:text-2xl text-gray-200 font-normal max-w-3xl mb-10 leading-relaxed">
+        Fresh Nigerian Soups & Dishes Delivered Hot. Crafted for busy professionals & students who crave authentic, finger-licking home-cooked meals.
+      </p>
+
+      <!-- 2 CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+        <a href="#menu" class="w-full sm:w-auto bg-secondary hover:bg-yellow-500 text-charcoal font-heading font-bold text-lg px-8 py-4 rounded-full shadow-glow-yellow hover:scale-105 transition-all text-center">
+          <i class="fa-solid fa-utensils mr-2"></i> View Menu
+        </a>
+        <a href="https://wa.me/2348165519041?text=Hi%20Food%20Fairy,%20I’d%20like%20to%20place%20an%20order" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-primary hover:bg-red-600 text-white font-heading font-bold text-lg px-8 py-4 rounded-full shadow-glow-red hover:scale-105 transition-all text-center flex items-center justify-center gap-2">
+          <i class="fa-brands fa-whatsapp text-xl"></i> Order on WhatsApp
+        </a>
+      </div>
+
+      <!-- Trust Badges -->
+      <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm font-medium text-gray-300 border-t border-gray-700/60 pt-8 w-full max-w-3xl">
+        <div class="flex items-center justify-center gap-2"><i class="fa-solid fa-circle-check text-secondary"></i> 100% Fresh Meat</div>
+        <div class="flex items-center justify-center gap-2"><i class="fa-solid fa-clock text-secondary"></i> Delivered Piping Hot</div>
+        <div class="flex items-center justify-center gap-2"><i class="fa-solid fa-pepper-hot text-secondary"></i> Rich Traditional Aroma</div>
+        <div class="flex items-center justify-center gap-2"><i class="fa-solid fa-truck-ramp-box text-secondary"></i> Fast Dispatch</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. TODAY'S SPECIAL BANNER (Prominent Golden Yellow #FCA311 Section) -->
+  <section id="todays-special" class="bg-secondary text-charcoal py-8 shadow-inner relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
+      
+      <div class="flex items-center gap-4 text-center md:text-left">
+        <div class="w-16 h-16 rounded-2xl bg-charcoal text-secondary flex items-center justify-center text-3xl shrink-0 shadow-lg hidden sm:flex">
+          <i class="fa-solid fa-star animate-spin-slow"></i>
+        </div>
+        <div>
+          <div class="flex items-center justify-center md:justify-start gap-2 mb-1">
+            <span class="bg-charcoal text-white text-xs font-heading font-bold uppercase px-3 py-1 rounded-full">Chef's Pick</span>
+            <!-- Note: Update this daily -->
+            <span class="text-xs font-semibold text-charcoal/80 italic">Updated Daily</span>
+          </div>
+          <h3 class="font-heading font-extrabold text-2xl sm:text-3xl text-charcoal tracking-tight">
+            Today's Special: Banga Soup + Yellow Starch / Pounded Yam
+          </h3>
+          <p class="text-charcoal/90 font-medium text-sm sm:text-base mt-1">
+            Rich Delta palm fruit extract boiled with fresh catfish, dried fish, & authentic spices. Includes FREE extra meat chunk today!
+          </p>
+        </div>
+      </div>
+
+      <div class="shrink-0 w-full md:w-auto text-center">
+        <a href="https://wa.me/2348165519041?text=Hi%20Food%20Fairy,%20I’d%20like%20to%20order%20Today’s%20Special:%20Banga%20Soup%20%2B%20Starch" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-charcoal hover:bg-charcoalDark text-white font-heading font-bold px-8 py-3.5 rounded-full shadow-lg hover:scale-105 transition-all text-base w-full md:w-auto">
+          <i class="fa-brands fa-whatsapp text-secondary text-lg"></i> Claim Special on WhatsApp
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 2. OUR MENU SECTION WITH INTERACTIVE TABS -->
+  <section id="menu" class="py-20 bg-cream fade-in-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-primary font-heading font-bold uppercase tracking-wider text-sm bg-red-100 px-4 py-1.5 rounded-full">Delicious Selection</span>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-5xl text-charcoal mt-3 mb-4">Our Finger-Licking Menu</h2>
+        <p class="text-gray-600 text-base sm:text-lg">Order fresh Nigerian soups in bulk liters or ready-to-eat plated dishes. Cooked fresh on order!</p>
+      </div>
+
+      <!-- Menu Tabs Navigation -->
+      <div class="flex justify-center mb-12">
+        <div class="bg-gray-200/80 p-1.5 rounded-full flex max-w-md w-full shadow-inner">
+          <button id="tabBtnSoups" class="menu-tab-btn flex-1 py-3 px-6 rounded-full font-heading font-bold text-sm sm:text-base transition-all bg-primary text-white shadow-md" onclick="switchTab('soups')">
+            <i class="fa-solid fa-bowl-food mr-2"></i> Soups by Liters
+          </button>
+          <button id="tabBtnDishes" class="menu-tab-btn flex-1 py-3 px-6 rounded-full font-heading font-bold text-sm sm:text-base transition-all text-charcoal hover:text-primary" onclick="switchTab('dishes')">
+            <i class="fa-solid fa-plate-wheat mr-2"></i> Dishes by Plate
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: SOUPS BY LITERS (Grid of 6 Cards) -->
+      <div id="tabSoupsContent" class="menu-tab-content grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Soup Card 1: Egusi Soup -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 group flex flex-col">
+          <div class="relative h-56 overflow-hidden">
+            <img src="assets/egusi_soup.png" alt="Rich Egusi Soup in liters" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <span class="absolute top-3 right-3 bg-secondary text-charcoal font-heading font-bold text-xs px-3 py-1.5 rounded-full shadow">Bestseller</span>
+          </div>
+          <div class="p-6 flex flex-col flex-grow justify-between">
+            <div>
+              <h3 class="font-heading font-bold text-xl text-charcoal mb-2">Rich Egusi Soup</h3>
+              <p class="text-gray-600 text-sm mb-4">Ground melon seeds simmered with stockfish, beef, dry fish, and fresh pumpkin leaves.</p>
+              
+              <div class="bg-gray-50 p-3 rounded-xl mb-4 border border-gray-100">
+                <span class="text-xs font-semibold text-gray-500 uppercase block mb-1.5">Price Options:</span>
+                <div class="flex justify-between items-center text-xs font-bold text-charcoal">
+                  <span class="bg-white px-2.5 py-1 rounded-md border border-gray-200">1L: ₦4,500</span>
+                  <span class="bg-white px-2.5 py-1 rounded-md border border-gray-200">3L: ₦13,000</span>
+                  <span class="bg-white px-2.5 py-1 rounded-md border border-gray-200 text-primary">5L: ₦21,000</span>
+                </div>
+              </div>
+            </div>
+
+            <a href="https://wa.me/2348165519041?text=Hi%20Food%20Fairy,%20I’d%20like%20to%20order%20Rich%20Egusi%20Soup%20in%20Liters" target="_blank" rel="noopener noreferrer" class="w-full bg-primary hover:bg-red-600 text-white font-heading font-bold py-3 rounded-xl shadow-glow-red hover:shadow-lg transition-all flex items-center justify-center gap-2 mt-2">
+              <i class="fa-brands fa-whatsapp text-lg"></i> Order Now
+            </a>
+          </div>
+        </div>
+
+        <!-- Soup Card 2: Ogbono Soup -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 group flex flex-col">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80" alt="Delicious Draw Ogbono Soup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <span class="absolute top-3 right-3 bg-primary text-white font-heading font-bold text-xs px-3 py-1.5 rounded-full shadow">Hot Demand</span>
+          </div>
+          <div class="p-6 flex flex-col flex-grow justify-between">
+            <div>
+              <h3 class="font-heading font-bold text-xl text-charcoal mb-2">Piping Hot Ogbono Soup</h3>
+              <p class="text-gray-600 text-sm mb-4">Slimey, aromatic draw soup loaded with cow tripe (shaki), ponmo, dried catfish & bitterleaf touch.</p>
+              
+              <div class="bg-gray-50 p-3 rounded-xl mb-4 border border-gray-100">
+                <span class="text-xs font-semibold text-gray-500 uppercase block mb-1.5">Price Options:</span>
+                <div class="flex justify-between items-center text-xs font-bold text-charcoal">
+                  <span class="bg-white px-2.5 py-1 rounded-md border border-gray-200">1L: ₦4,500</span>
+                  <span class="bg-white px-2.5 py-1 rounded-md border border-gray-200">3L: ₦13,000</span>
+                  <span class="bg-white px-2.5 py-1 rounded-md border border-gray-200 text-primary">5L: ₦21,000</span>
+                </div>
+              </div>
+            </div>
+
+            <a href="https://wa.me/2348165519041?text=Hi%20Food%20Fairy,%20I’d%20like%20to%20order%20Ogbono%20Soup%20in%20Liters" target="_blank" rel="noopener noreferrer" class="w-full bg-primary hover:bg-red-600 text-white font-heading font-bold py-3 rounded-xl shadow-glow-red hover:shadow-lg transition-all flex items-center justify-center gap-2 mt-2">
+              <i class="fa-brands fa-whatsapp text-lg"></i> Order Now
+            </a>
+          </div>
+        </div>
+
+        <!-- Soup Card 3: Bitterleaf Soup (Ofe Onugbu) -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 group flex flex-col">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=800&q=80" alt="Traditional Bitterleaf Soup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="p-6 flex flex-col flex-grow justify-between">
+            <div>
+              <h3 class="font-heading font-bold text-xl text-charcoal mb-2">Bitterleaf Soup (Ofe Onugbu)</h3>
+              <p class="text-gray-600 text-sm mb-4">Washed bitterleaf thickened with cocoyam paste, flavored with ogiri, goat meat, and dry fish.</p>
+              
+              <div class="bg-gray-50 p-3 rounded-xl mb-4 border border-gray-100">
+                <span class="text-xs font-semibold text-gray-500 uppercase block mb-1.5">Price Options:</span>
+                <div class="flex justify-between items-center text-xs font-bold text-charcoal">
+                  <span class="bg-white px-2.5 py-1 rounded-md border border-gray-200">1L: ₦5,000</span>
+                  <span class="bg-white px-2.5 py-1 rounded-md border border-gray-200">3L: ₦14,500</span>
+                  <span class="bg-white px-2.5 py-1 rounded-md border border-gray-200 text-primary">5L: ₦23,000</span>
+                </div>
+              </div>
+            </div>
+
+            <a href="https://wa.me/2348165519041?text=Hi%20Food%20Fairy,%20I’d%20like%20to%20order%20Bitterleaf%20Soup%20in%20Liters" target="_blank" rel="noopener noreferrer" class="w-full bg-primary hover:bg-red-600 text-white font-heading font-bold py-3 rounded-xl shadow-glow-red hover:shadow-lg transition-all flex items-center justify-center gap-2 mt-2">
+              <i class="fa-brands fa-whatsapp text-lg"></i> Order Now
+            </a>
+          </div>
+        </div>
+
+        <!-- Soup Card 4: Seafood Okro Soup -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 group flex flex-col">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80" alt="Fresh Seafood Okro Soup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <span class="absolute top-3 right-3 bg-secondary text-charcoal font-heading font-bold text-xs px-3 py-1.5 rounded-full shadow">Chef Special</span>
+          </div>
+          <div class="p-6 flex flex-col flex-grow justify-between">
+            <div>
+              <h3 class="font-heading font-bold text-xl text-charcoal mb-2">Loaded Seafood Okro Soup</h3>
+              <p class="text-gray-600 text-sm mb-4">Finely diced fresh okro with jumbo prawns, crabs, fresh fish, and localized palm oil seasoning.</p>
+              
+              <div class="bg-gray-50 p-3 rounded-xl mb-4 border border-gray-100">
+                <span class="text-xs font-semibold text-gray-500 uppercase block mb-1.5">Price Options:</span>
+                <div class="flex justify-between items-center text-xs font-bold text-charcoal">
+                  <span class="bg-white px-2.5 py-1 rounded-md border border-gray-200">1L: ₦6,000</span>
+                  <span class="bg-white px-2.5 py-1 rounded-md border border-gray-200">3L: ₦17,000</span>
+                  <span class="bg-white px-2.5 py-1 rounded-md border border-gray-200 text-primary">5L: ₦27,000</span>
+                </div>
+              </div>
+            </div>
+
+            <a href="https://wa.me/2348165519041?text=Hi%20Food%20Fairy,%20I’d%20like%20to%20order%20Seafood%20Okro%20Soup%20in%20Liters" target="_blank" rel="noopener noreferrer" class="w-full bg-primary hover:bg-red-600 text-white font-heading font-bold py-3 rounded-xl shadow-glow-red hover:shadow-lg transition-all flex items-center justify-center gap-2 mt-2">
+              <i class="fa-brands fa-whatsapp text-lg"></i> Order Now
+            </a>
+          </div>
+        </div>
+
+        <!-- Soup Card 5: Ewedu & Gbegiri Soup -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 group flex flex-col">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80" alt="Ewedu and Gbegiri Soup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="p-6 flex flex-col flex-grow justify-between">
+            <div>
+              <h3 class="font-heading font-bold text-xl text-charcoal mb-2">Ewedu Special Combo</h3>
+              <p class="text-gray-600 text-sm mb-4">Silky jute leaves (Ewedu) paired with spicy bean stew (Gbegiri) and rich buka pepper sauce.</p>
+              
+              <div class="bg-gray-50 p-3 rounded-xl mb-4 border border-gray-100">
+                <span class="text-xs font-semibold text-gray-500 uppercase block mb-1.5">Price Options:</span>
+                <div class="flex justify-between items-center text-xs font-bold text-charcoal">
+                  <span class="bg-white px-2.5 py-1 rounded-md border border-gray-200">1L: ₦4,000</span>
+                  <span class="bg-white px-2.5 py-1 rounded-md border border-gray-200">3L: ₦11,500</span>
+                  <span class="bg-white px-2.5 py-1 rounded-md border border-gray-200 text-primary">5L: ₦18,500</span>
+                </div>
+              </div>
+            </div>
+
+            <a href="https://wa.me/2348165519041?text=Hi%20Food%20Fairy,%20I’d%20like%20to%20order%20Ewedu%20Combo%20in%20Liters" target="_blank" rel="noopener noreferrer" class="w-full bg-primary hover:bg-red-600 text-white font-heading font-bold py-3 rounded-xl shadow-glow-red hover:shadow-lg transition-all flex items-center justify-center gap-2 mt-2">
+              <i class="fa-brands fa-whatsapp text-lg"></i> Order Now
+            </a>
+          </div>
+        </div>
+
+        <!-- Soup Card 6: Delta Banga Soup -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 group flex flex-col">
+          <div class="relative h-56 overflow-hidden">
+            <img src="assets/food_hero.png" alt="Delta Banga Soup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <span class="absolute top-3 right-3 bg-secondary text-charcoal font-heading font-bold text-xs px-3 py-1.5 rounded-full shadow">Bénin Favorite</span>
+          </div>
+          <div class="p-6 flex flex-col flex-grow justify-between">
+            <div>
+              <h3 class="font-heading font-bold text-xl text-charcoal mb-2">Authentic Delta Banga Soup</h3>
+              <p class="text-gray-600 text-sm mb-4">Concentrated palm fruit juice cooked with Banga sticks, beletete leaves, catfish & beef.</p>
+              
+              <div class="bg-gray-50 p-3 rounded-xl mb-4 border border-gray-100">
+                <span class="text-xs font-semibold text-gray-500 uppercase block mb-1.5">Price Options:</span>
+                <div class="flex justify-between items-center text-xs font-bold text-charcoal">
+                  <span class="bg-white px-2.5 py-1 rounded-md border border-gray-200">1L: ₦5,500</span>
+                  <span class="bg-white px-2.5 py-1 rounded-md border border-gray-200">3L: ₦15,500</span>
+                  <span class="bg-white px-2.5 py-1 rounded-md border border-gray-200 text-primary">5L: ₦24,000</span>
+                </div>
+              </div>
+            </div>
+
+            <a href="https://wa.me/2348165519041?text=Hi%20Food%20Fairy,%20I’d%20like%20to%20order%20Banga%20Soup%20in%20Liters" target="_blank" rel="noopener noreferrer" class="w-full bg-primary hover:bg-red-600 text-white font-heading font-bold py-3 rounded-xl shadow-glow-red hover:shadow-lg transition-all flex items-center justify-center gap-2 mt-2">
+              <i class="fa-brands fa-whatsapp text-lg"></i> Order Now
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TAB 2: DISHES BY PLATE (Grid of 4 Cards) -->
+      <div id="tabDishesContent" class="menu-tab-content hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        
+        <!-- Dish 1: Party Jollof Rice -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 group flex flex-col">
+          <div class="relative h-52 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80" alt="Smoky Party Jollof Rice" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <span class="absolute top-3 right-3 bg-secondary text-charcoal font-heading font-bold text-xs px-3 py-1 rounded-full">Smoky Flavor</span>
+          </div>
+          <div class="p-5 flex flex-col flex-grow justify-between">
+            <div>
+              <h3 class="font-heading font-bold text-lg text-charcoal mb-1">Smoky Party Jollof Rice</h3>
+              <p class="text-gray-600 text-xs mb-3">Served with fried dodo plantain, coleslaw, and jumbo grilled chicken leg.</p>
+              <div class="text-xl font-extrabold text-primary font-heading mb-3">₦2,800 <span class="text-xs font-normal text-gray-500">/ plate</span></div>
+            </div>
+            <a href="https://wa.me/2348165519041?text=Hi%20Food%20Fairy,%20I’d%20like%20to%20order%20Smoky%20Party%20Jollof%20Rice" target="_blank" rel="noopener noreferrer" class="w-full bg-primary hover:bg-red-600 text-white font-heading font-bold py-2.5 rounded-xl shadow-glow-red transition-all text-center flex items-center justify-center gap-2 text-sm">
+              <i class="fa-brands fa-whatsapp"></i> Order Now
+            </a>
+          </div>
+        </div>
+
+        <!-- Dish 2: Special Fried Rice -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 group flex flex-col">
+          <div class="relative h-52 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=80" alt="Special Fried Rice" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="p-5 flex flex-col flex-grow justify-between">
+            <div>
+              <h3 class="font-heading font-bold text-lg text-charcoal mb-1">Special Fried Rice</h3>
+              <p class="text-gray-600 text-xs mb-3">Loaded with sweet corn, veggies, liver chunks, and spicy peppered beef.</p>
+              <div class="text-xl font-extrabold text-primary font-heading mb-3">₦3,200 <span class="text-xs font-normal text-gray-500">/ plate</span></div>
+            </div>
+            <a href="https://wa.me/2348165519041?text=Hi%20Food%20Fairy,%20I’d%20like%20to%20order%20Special%20Fried%20Rice" target="_blank" rel="noopener noreferrer" class="w-full bg-primary hover:bg-red-600 text-white font-heading font-bold py-2.5 rounded-xl shadow-glow-red transition-all text-center flex items-center justify-center gap-2 text-sm">
+              <i class="fa-brands fa-whatsapp"></i> Order Now
+            </a>
+          </div>
+        </div>
+
+        <!-- Dish 3: Pounded Yam + Soup -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 group flex flex-col">
+          <div class="relative h-52 overflow-hidden">
+            <img src="assets/egusi_soup.png" alt="Pounded Yam and Egusi Soup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <span class="absolute top-3 right-3 bg-primary text-white font-heading font-bold text-xs px-3 py-1 rounded-full">Top Meal</span>
+          </div>
+          <div class="p-5 flex flex-col flex-grow justify-between">
+            <div>
+              <h3 class="font-heading font-bold text-lg text-charcoal mb-1">Pounded Yam + Choice Soup</h3>
+              <p class="text-gray-600 text-xs mb-3">Smooth stretchy pounded yam paired with rich Egusi, Ogbono, or Banga soup + 2 meat pieces.</p>
+              <div class="text-xl font-extrabold text-primary font-heading mb-3">₦3,500 <span class="text-xs font-normal text-gray-500">/ plate</span></div>
+            </div>
+            <a href="https://wa.me/2348165519041?text=Hi%20Food%20Fairy,%20I’d%20like%20to%20order%20Pounded%20Yam%20%2B%20Soup" target="_blank" rel="noopener noreferrer" class="w-full bg-primary hover:bg-red-600 text-white font-heading font-bold py-2.5 rounded-xl shadow-glow-red transition-all text-center flex items-center justify-center gap-2 text-sm">
+              <i class="fa-brands fa-whatsapp"></i> Order Now
+            </a>
+          </div>
+        </div>
+
+        <!-- Dish 4: Spicy Goat Meat Pepper Soup -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 group flex flex-col">
+          <div class="relative h-52 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80" alt="Goat Meat Pepper Soup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="p-5 flex flex-col flex-grow justify-between">
+            <div>
+              <h3 class="font-heading font-bold text-lg text-charcoal mb-1">Goat Meat Pepper Soup</h3>
+              <p class="text-gray-600 text-xs mb-3">Hot & spicy aromatic herbal broth loaded with tender goat meat chunks.</p>
+              <div class="text-xl font-extrabold text-primary font-heading mb-3">₦3,000 <span class="text-xs font-normal text-gray-500">/ bowl</span></div>
+            </div>
+            <a href="https://wa.me/2348165519041?text=Hi%20Food%20Fairy,%20I’d%20like%20to%20order%20Goat%20Meat%20Pepper%20Soup" target="_blank" rel="noopener noreferrer" class="w-full bg-primary hover:bg-red-600 text-white font-heading font-bold py-2.5 rounded-xl shadow-glow-red transition-all text-center flex items-center justify-center gap-2 text-sm">
+              <i class="fa-brands fa-whatsapp"></i> Order Now
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3. HOW IT WORKS SECTION (3 Columns with Icons) -->
+  <section id="how-it-works" class="py-20 bg-white fade-in-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-secondary font-heading font-bold uppercase tracking-wider text-sm bg-yellow-100 px-4 py-1.5 rounded-full">Easy Ordering</span>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-5xl text-charcoal mt-3 mb-4">How Food Fairy Works</h2>
+        <p class="text-gray-600 text-base sm:text-lg">Enjoying delicious home-cooked Nigerian food is just 3 simple taps away!</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+        
+        <!-- Step 1 -->
+        <div class="bg-gray-50 border border-gray-100 rounded-3xl p-8 text-center hover:shadow-lg transition-all group relative">
+          <div class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-primary to-red-400 text-white flex items-center justify-center text-3xl mx-auto mb-6 shadow-glow-red group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-utensils"></i>
+          </div>
+          <span class="text-xs font-heading font-extrabold text-primary uppercase tracking-widest bg-red-100 px-3 py-1 rounded-full">Step 01</span>
+          <h3 class="font-heading font-extrabold text-2xl text-charcoal mt-3 mb-3">1. Pick Your Meal</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">
+            Browse our mouth-watering selection of soups in liters (1L, 3L, 5L) or delicious single-plated dishes.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-gray-50 border border-gray-100 rounded-3xl p-8 text-center hover:shadow-lg transition-all group relative">
+          <div class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-secondary to-yellow-400 text-charcoal flex items-center justify-center text-3xl mx-auto mb-6 shadow-glow-yellow group-hover:scale-110 transition-transform">
+            <i class="fa-brands fa-whatsapp"></i>
+          </div>
+          <span class="text-xs font-heading font-extrabold text-charcoal uppercase tracking-widest bg-yellow-100 px-3 py-1 rounded-full">Step 02</span>
+          <h3 class="font-heading font-extrabold text-2xl text-charcoal mt-3 mb-3">2. Tap WhatsApp</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">
+            Click any "Order Now" button to send an auto-formatted message straight to our WhatsApp line (08165519041).
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-gray-50 border border-gray-100 rounded-3xl p-8 text-center hover:shadow-lg transition-all group relative">
+          <div class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-charcoal to-charcoalDark text-white flex items-center justify-center text-3xl mx-auto mb-6 shadow-lg group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-motorcycle"></i>
+          </div>
+          <span class="text-xs font-heading font-extrabold text-charcoal uppercase tracking-widest bg-blue-100 px-3 py-1 rounded-full">Step 03</span>
+          <h3 class="font-heading font-extrabold text-2xl text-charcoal mt-3 mb-3">3. Get Hot Food Delivered</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">
+            Sit back & relax! Your food is freshly prepared, packed in leak-proof thermal containers, and delivered hot to your doorstep.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. FOOD GALLERY SECTION (6 Image Grid to Make People Hungry) -->
+  <section id="gallery" class="py-20 bg-cream fade-in-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-primary font-heading font-bold uppercase tracking-wider text-sm bg-red-100 px-4 py-1.5 rounded-full">Visual Feast</span>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-5xl text-charcoal mt-3 mb-4">Made To Make You Hungry</h2>
+        <p class="text-gray-600 text-base sm:text-lg">Real photos of our freshly cooked Nigerian delicacies. No artificial styling, just pure flavor!</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+        
+        <div class="relative group h-64 sm:h-80 rounded-2xl overflow-hidden shadow-md">
+          <img src="assets/food_hero.png" alt="Steaming Nigerian Soup Pot" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+            <span class="text-white font-heading font-bold text-sm">Fresh Pot Sourcing</span>
+          </div>
+        </div>
+
+        <div class="relative group h-64 sm:h-80 rounded-2xl overflow-hidden shadow-md">
+          <img src="assets/egusi_soup.png" alt="Rich Egusi Soup with Assorted Meat" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+            <span class="text-white font-heading font-bold text-sm">Rich Egusi & Stockfish</span>
+          </div>
+        </div>
+
+        <div class="relative group h-64 sm:h-80 rounded-2xl overflow-hidden shadow-md">
+          <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80" alt="Smoky Party Jollof Rice" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+            <span class="text-white font-heading font-bold text-sm">Smoky Party Jollof</span>
+          </div>
+        </div>
+
+        <div class="relative group h-64 sm:h-80 rounded-2xl overflow-hidden shadow-md">
+          <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80" alt="Seafood Okro Soup" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+            <span class="text-white font-heading font-bold text-sm">Loaded Seafood Okro</span>
+          </div>
+        </div>
+
+        <div class="relative group h-64 sm:h-80 rounded-2xl overflow-hidden shadow-md">
+          <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=80" alt="Special Fried Rice" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+            <span class="text-white font-heading font-bold text-sm">Special Fried Rice</span>
+          </div>
+        </div>
+
+        <div class="relative group h-64 sm:h-80 rounded-2xl overflow-hidden shadow-md">
+          <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80" alt="Piping Hot Soup Bowl" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+            <span class="text-white font-heading font-bold text-sm">Hot Soup Delivery</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 6. TESTIMONIALS SECTION (3 Cards with 5-Star Ratings) -->
+  <section id="testimonials" class="py-20 bg-white fade-in-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-secondary font-heading font-bold uppercase tracking-wider text-sm bg-yellow-100 px-4 py-1.5 rounded-full">Customer Love</span>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-5xl text-charcoal mt-3 mb-4">What Foodies Say About Us</h2>
+        <p class="text-gray-600 text-base sm:text-lg">Trusted by UNIBEN students, bank staff, and busy families in Bénin City.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Review 1 -->
+        <div class="bg-gray-50 border border-gray-100 rounded-3xl p-8 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex text-secondary text-lg mb-4">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-gray-700 italic text-sm sm:text-base mb-6 leading-relaxed">
+              "Being a busy banker in Bénin City, I rarely have time to cook. Food Fairy's 5L Egusi soup saved my life! Tastes exactly like my mother's cooking."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 border-t border-gray-200/80 pt-4">
+            <div class="w-12 h-12 rounded-full bg-primary text-white font-heading font-bold flex items-center justify-center text-lg">
+              AO
+            </div>
+            <div>
+              <h4 class="font-heading font-bold text-charcoal text-base">Osas A.</h4>
+              <p class="text-gray-500 text-xs">Bank Executive, GRA Bénin City</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="bg-gray-50 border border-gray-100 rounded-3xl p-8 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex text-secondary text-lg mb-4">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-gray-700 italic text-sm sm:text-base mb-6 leading-relaxed">
+              "We ordered the Banga Soup + Starch for a hostel hangout at UNIBEN. The speed of WhatsApp response and delivery was unbelievable. 10/10 recommend!"
+            </p>
+          </div>
+          <div class="flex items-center gap-3 border-t border-gray-200/80 pt-4">
+            <div class="w-12 h-12 rounded-full bg-secondary text-charcoal font-heading font-bold flex items-center justify-center text-lg">
+              CI
+            </div>
+            <div>
+              <h4 class="font-heading font-bold text-charcoal text-base">Chinedu I.</h4>
+              <p class="text-gray-500 text-xs">Student, UNIBEN Ugbowo</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="bg-gray-50 border border-gray-100 rounded-3xl p-8 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex text-secondary text-lg mb-4">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-gray-700 italic text-sm sm:text-base mb-6 leading-relaxed">
+              "I ordered 3L of Seafood Okro delivered to Lagos via inter-state transport. It arrived intact, frozen, and super fresh. Highly reliable!"
+            </p>
+          </div>
+          <div class="flex items-center gap-3 border-t border-gray-200/80 pt-4">
+            <div class="w-12 h-12 rounded-full bg-charcoal text-white font-heading font-bold flex items-center justify-center text-lg">
+              FE
+            </div>
+            <div>
+              <h4 class="font-heading font-bold text-charcoal text-base">Funmi E.</h4>
+              <p class="text-gray-500 text-xs">Nationwide Buyer, Lagos</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 7. CONTACT / CTA SECTION (Full-Width Section Background #E63946) -->
+  <section id="contact" class="bg-primary text-white py-20 relative overflow-hidden">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      
+      <div class="w-20 h-20 rounded-full bg-white/10 border border-white/20 text-secondary flex items-center justify-center text-4xl mx-auto mb-6 backdrop-blur-md">
+        <i class="fa-solid fa-bell-concierge"></i>
+      </div>
+
+      <h2 class="font-heading font-extrabold text-4xl sm:text-6xl text-white tracking-tight mb-4">
+        Craving Something?
+      </h2>
+      
+      <p class="text-lg sm:text-2xl text-red-100 font-normal max-w-2xl mx-auto mb-10 leading-relaxed">
+        Don't stay hungry! Tap below to chat directly with our chef on WhatsApp and get hot food dispatched to you immediately.
+      </p>
+
+      <!-- One Big Button: "Order on WhatsApp" linking to https://wa.me/2348165519041 -->
+      <a href="https://wa.me/2348165519041?text=Hi%20Food%20Fairy,%20I’d%20like%20to%20place%20an%20order" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 bg-secondary hover:bg-yellow-400 text-charcoal font-heading font-extrabold text-xl sm:text-2xl px-10 py-5 rounded-full shadow-2xl hover:scale-105 transition-all">
+        <i class="fa-brands fa-whatsapp text-3xl"></i> Order on WhatsApp
+      </a>
+
+      <p class="mt-6 text-sm text-red-200 font-medium">
+        📞 Hotline: 08165519041 &bull; Delivery Hours: 8:00 AM - 9:00 PM Daily
+      </p>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-charcoalDark text-gray-400 py-12 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-white text-lg">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+        <span class="font-heading font-bold text-white text-xl">FOOD FAIRY</span>
+      </div>
+
+      <p class="text-sm text-center md:text-left">
+        &copy; 2026 Food Fairy Nigeria. All rights reserved. Sells fresh Nigerian soups in liters & dishes.
+      </p>
+
+      <div class="flex items-center space-x-6 text-xl">
+        <a href="https://wa.me/2348165519041" target="_blank" class="hover:text-secondary transition-colors" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="#" class="hover:text-secondary transition-colors" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="hover:text-secondary transition-colors" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON (Fixed at bottom-right that stays visible while scrolling) -->
+  <div class="fixed bottom-6 right-6 z-50 flex items-center gap-3">
+    <span class="hidden sm:inline-block bg-charcoal text-white text-xs font-heading font-bold px-3 py-2 rounded-full shadow-lg border border-secondary">
+      Need Food Fast? Chat 08165519041
+    </span>
+    <a href="https://wa.me/2348165519041?text=Hi%20Food%20Fairy,%20I’d%20like%20to%20place%20an%20order" target="_blank" rel="noopener noreferrer" class="w-16 h-16 rounded-full bg-green-500 hover:bg-green-600 text-white flex items-center justify-center text-3xl shadow-2xl transform hover:scale-110 transition-transform relative group" aria-label="Floating WhatsApp Order Button">
+      <i class="fa-brands fa-whatsapp"></i>
+      <!-- Pulse Ring -->
+      <span class="absolute -inset-1 rounded-full border-2 border-green-400 animate-ping opacity-75"></span>
     </a>
+  </div>
 
-  </main>
+  <!-- VANILLA JAVASCRIPT LOGIC -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
 
+      /* --- 1. MOBILE HAMBURGER MENU TOGGLE --- */
+      const hamburgerBtn = document.getElementById('hamburgerBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const hamburgerIcon = document.getElementById('hamburgerIcon');
+
+      if (hamburgerBtn && mobileMenu) {
+        hamburgerBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+          if (hamburgerIcon) {
+            hamburgerIcon.classList.toggle('fa-bars');
+            hamburgerIcon.classList.toggle('fa-xmark');
+          }
+        });
+
+        // Close mobile menu when clicking any link
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            if (hamburgerIcon) {
+              hamburgerIcon.classList.add('fa-bars');
+              hamburgerIcon.classList.remove('fa-xmark');
+            }
+          });
+        });
+      }
+
+      /* --- 2. MENU TAB SWITCHING --- */
+      window.switchTab = function(tabName) {
+        const tabBtnSoups = document.getElementById('tabBtnSoups');
+        const tabBtnDishes = document.getElementById('tabBtnDishes');
+        const tabSoupsContent = document.getElementById('tabSoupsContent');
+        const tabDishesContent = document.getElementById('tabDishesContent');
+
+        if (tabName === 'soups') {
+          // Activate Soups Tab
+          tabBtnSoups.className = 'menu-tab-btn flex-1 py-3 px-6 rounded-full font-heading font-bold text-sm sm:text-base transition-all bg-primary text-white shadow-md';
+          tabBtnDishes.className = 'menu-tab-btn flex-1 py-3 px-6 rounded-full font-heading font-bold text-sm sm:text-base transition-all text-charcoal hover:text-primary';
+          
+          tabSoupsContent.classList.remove('hidden');
+          tabDishesContent.classList.add('hidden');
+        } else if (tabName === 'dishes') {
+          // Activate Dishes Tab
+          tabBtnDishes.className = 'menu-tab-btn flex-1 py-3 px-6 rounded-full font-heading font-bold text-sm sm:text-base transition-all bg-primary text-white shadow-md';
+          tabBtnSoups.className = 'menu-tab-btn flex-1 py-3 px-6 rounded-full font-heading font-bold text-sm sm:text-base transition-all text-charcoal hover:text-primary';
+          
+          tabDishesContent.classList.remove('hidden');
+          tabSoupsContent.classList.add('hidden');
+        }
+      };
+
+      /* --- 3. FADE-IN ANIMATIONS ON SCROLL --- */
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.15
+      };
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.fade-in-section').forEach(section => {
+        observer.observe(section);
+      });
+
+    });
+  </script>
 </body>
-
 </html>
